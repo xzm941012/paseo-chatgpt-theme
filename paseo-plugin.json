@@ -1,0 +1,28 @@
+{
+  "id": "chatgpt-theme",
+  "name": "ChatGPT-style themes and sidebar",
+  "description": "Switch between light and dark themes and filter projects, recent chats and pins by host.",
+  "requirements": {
+    "paseo": ">=0.19.2"
+  },
+  "translations": {
+    "zh-CN": {
+      "name": "ChatGPT 风格主题与侧边栏",
+      "description": "ChatGPT 深浅色主题和会话侧边栏。长按会话可置顶、重命名、新建工作区或归档。",
+      "media": [
+        "assets/sidebar-zh.png"
+      ]
+    }
+  },
+  "media": [
+    "assets/sidebar.png"
+  ],
+  "build": [
+    [
+      "npm",
+      "ci",
+      "--omit=dev",
+      "--ignore-scripts"
+    ]
+  ]
+}

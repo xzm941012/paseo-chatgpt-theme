@@ -1,0 +1,19 @@
+{
+  "name": "chatgpt-theme",
+  "private": true,
+  "version": "0.4.0",
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "index.client.tsx",
+    "index.server.ts",
+    "client/",
+    "shared/",
+    "OVERVIEW.zh-CN.md",
+    "assets/"
+  ],
+  "dependencies": {
+    "@getpaseo/client": "0.19.2"
+  },
+  "type": "module"
+}
