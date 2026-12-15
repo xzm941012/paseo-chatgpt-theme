@@ -1,19 +1,39 @@
 {
   "name": "chatgpt-theme",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.6.1",
   "files": [
     "paseo-plugin.json",
     "OVERVIEW.md",
     "index.client.tsx",
     "index.server.ts",
     "client/",
+    "server/",
     "shared/",
     "OVERVIEW.zh-CN.md",
     "assets/"
   ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
   "dependencies": {
     "@getpaseo/client": "0.19.2"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.19.2",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/node": "^26.6.11",
+    "@types/react": "~19.2.0",
+    "esbuild": "0.28.2",
+    "lucide-react": "^0.468.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-web": "^0.21.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0",
+    "zod": "^4.4.3"
   },
   "type": "module"
 }

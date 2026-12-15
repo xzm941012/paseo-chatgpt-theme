@@ -1,11 +1,21 @@
 # ChatGPT-style themes and sidebar
 
-Choose a light or charcoal theme and a conversation sidebar for Paseo. Group chats by project, switch to recent activity, or search by title, directory or model. With multiple hosts connected, select one host or show all of them. The filter also applies to pinned conversations.
+Choose a light or charcoal theme in Settings → Appearance and select ChatGPT in Settings → Sidebar → Sidebar view. You can use either feature independently. Search projects and chats, filter by host, and pin individual conversations. The main sidebar labels support English and Chinese. Actions, settings and handoff prompts use Chinese.
 
-In Settings → Appearance select ChatGPT 浅色 (light) or ChatGPT 深色 (dark). In Settings → Sidebar → Sidebar view select ChatGPT. These choices are independent. The main sidebar supports English and Chinese. The long-press actions and plugin settings use Chinese.
+## Local Codex sessions
 
-Requires Paseo 0.19.2 or later and npm on the host for installation. No additional account or token is required. This community plugin is independent of OpenAI.
+Install only on a personal host with trusted clients. Approving this plugin gives connected clients access to local Codex session titles, project paths and visible messages, including conversations you have never imported into Paseo. Clients can also request process handoff. Keep the daemon on loopback. The handoff confirmation is shown on the requesting client.
 
-The sidebar reads project, workspace and conversation metadata from connected Paseo hosts. Layout choices stay on the device. Pins are written to conversation metadata. Long-press a chat to rename, pin or archive it. Archiving may also archive the underlying Codex session. The plugin does not send prompts or telemetry to external services.
+On Windows, tap a conversation to import it once or reopen its existing agent. An idle agent refreshes when its visible history is behind. Long-press to preview unimported chats. For imported chats, open the action menu. A desktop-owned conversation opens read-only. Scroll up for earlier messages.
 
-For conversation renames, read status and label lookup, the server reads the local Paseo PID file and connects to its loopback endpoint. These actions require the plugin instance serving the sidebar to match the target host. Filtering does not move a session or change its execution host.
+**Force takeover (强制接管) ends the Codex app-server process holding the write lock.** This disconnects every thread it holds and may interrupt tasks or lose unsaved work. Check the affected count before confirming, or cancel and wait for the desktop to release it. Returning a chat to Codex (交回 Codex) can end an idle, unshared Paseo worker. Archiving a chat can archive its underlying Codex thread.
+
+## Task progress
+
+For GPT-6.3 Astra, choose Persistent in the native Thinking row when available. Working shows elapsed time and Sleeping counts down a wait. Returning to the app uses the last timer until the host responds. The plugin never changes the model or starts a task on its own.
+
+## Requirements and access
+
+Use Paseo 0.21.2 or later with npm and Node.js 24 on the host. The local integration was tested with Codex CLI 0.177.3 on Windows. Lock checks require Python 3 in a per-user Python 3.12, 3.13 or Miniconda installation. Without a verified lock owner, takeover is unavailable. Changes to Codex's local database format can affect discovery.
+
+The host reads local Codex and Paseo SQLite indexes, agent metadata, session logs and writer locks. It reads the local daemon PID file to contact Paseo on loopback. The Windows helper checks process ownership and lock holders. Layout preferences stay on the device. Chat actions can change Paseo metadata and history. No additional model account or external telemetry service is used. This is an independent community plugin.

@@ -24,7 +24,9 @@ export function compareRecent(a: PluginAgentSnapshot, b: PluginAgentSnapshot): n
   // ISO timestamps sort chronologically. Identity is the deterministic tie-break across hosts.
   return b.lastActivityAt.localeCompare(a.lastActivityAt) || a.ref.key.localeCompare(b.ref.key);
 }
-export function chatTitle(agent: PluginAgentSnapshot, workspace: PluginWorkspaceSnapshot | null): string {
+export const aliasKey = "chatgpt-theme.named";
+export function chatTitle(agent: PluginAgentSnapshot, workspace: PluginWorkspaceSnapshot | null, desktopName?: string): string {
+  if (desktopName && !agent.metadata?.[aliasKey]) return desktopName;
   return agent.title?.trim() || workspace?.title?.trim() || workspace?.name?.trim() || "新会话";
 }
 export const statusLabels = {

@@ -5,9 +5,10 @@ import {
   type AgentRef, type PluginSidebarViewProps,
 } from "@getpaseo/plugin/client";
 import { copyText, Icon, Modal, TextInput, useToast } from "@getpaseo/plugin/client/ui";
+import { actionFor } from "./catalog";
 import { sidebarAction } from "../shared/actions";
 import { Button } from "./button";
-import { chatTitle, pinPatch } from "./model";
+import { aliasKey, chatTitle, pinPatch } from "./model";
 
 type Sidebar = PluginSidebarViewProps;
 type Colors = Sidebar["theme"]["colors"];
@@ -42,8 +43,10 @@ const pageTitle = {
   chat: "会话操作", rename: "重命名会话", workspace: "工作区操作",
   renameWorkspace: "重命名工作区", labels: "工作区标签",
 };
-export function ChatActions({ reference, sidebar, close, pinned, onPin, select, archive }: {
+export function ChatActions({ reference, sidebar, close, pinned, onPin, select, archive, codex, desktopTitle, desktopPin }: {
   reference: AgentRef; sidebar: Sidebar; close(): void; pinned: boolean;
+  desktopTitle?: string; desktopPin?: boolean;
+  codex?(mode: "read" | "release"): void;
   onPin(): void; select(): void; archive(): void;
 }) {
   const c = sidebar.theme.colors;
@@ -51,7 +54,8 @@ export function ChatActions({ reference, sidebar, close, pinned, onPin, select, 
   const workspace = useWorkspace(agent?.workspace ?? "__chatgpt-theme-missing__");
   const host = useHosts().find(h => h.serverId === reference.hostId);
   const paseo = usePaseo();
-  const rpc = useRpc(sidebarAction);
+  const fallback = useRpc(sidebarAction);
+  const rpc = (input: Parameters<typeof fallback>[0]) => actionFor(input, fallback);
   const toast = useToast();
   const [page, setPage] = useState<Page>("chat");
   const [value, setValue] = useState("");
@@ -78,7 +82,7 @@ export function ChatActions({ reference, sidebar, close, pinned, onPin, select, 
   const action = (name: string, icon: string, run: () => void, detail?: string, disabled = false) =>
     <Action c={c} name={name} icon={icon} run={run} detail={detail} disabled={busy || disabled} />;
   const divider = <View style={[styles.divider, {backgroundColor:c.border}]} />;
-  const title = agent ? chatTitle(agent, workspace) : "";
+  const title = agent ? chatTitle(agent, workspace, desktopTitle) : "";
   const hostId = reference.hostId;
   const wsTitle = workspace?.title || workspace?.name || workspace?.directory || "";
   const editingWorkspace = page === "renameWorkspace";
@@ -88,7 +92,9 @@ export function ChatActions({ reference, sidebar, close, pinned, onPin, select, 
     if (!name || !agent || !workspace) return;
     void perform(() => editingWorkspace
       ? paseo.workspaces.ref(workspace.ref).setTitle(name)
-      : rpc({action:"rename", hostId, agentId:agent.id, name}), "已重命名");
+      : rpc({action:"rename", hostId, agentId:agent.id, name}).then(async () => {
+          if (codex) await paseo.agents.ref(reference).setMetadata({ [aliasKey]: true });
+        }), "已重命名");
   };
   const updateLabel = (name: string, assigned: boolean) => {
     if (!workspace || !name.trim()) return;
@@ -115,12 +121,14 @@ export function ChatActions({ reference, sidebar, close, pinned, onPin, select, 
         </View>
         {page === "chat" && <>
           {action(pinned ? "取消置顶" : "置顶", pinned ? "PinOff" : "Pin", () => void perform(async () => {
-            await paseo.agents.ref(reference).setMetadata(pinPatch(!pinned, !!workspace.pinnedAt));
+            await paseo.agents.ref(reference).setMetadata(pinPatch(!pinned, !!workspace.pinnedAt || !!desktopPin));
             if (!pinned) onPin();
           }, pinned ? "已取消置顶" : "已置顶会话"))}
           {action("重命名", "Pencil", () => go("rename", title))}
           {action("新建工作区", "FolderPlus", () => { close(); sidebar.navigation.openProject(workspace.project); }, workspace.projectDisplayName)}
           {action("工作区操作", "Layers", () => go("workspace"), "复制路径、标签、重命名等")}
+          {codex && action("只读查看", "Eye", () => codex("read"), "查看 Codex 最新消息")}
+          {codex && action("交回 Codex", "Laptop", () => codex("release"), "仅释放这条空闲会话", agent.status === "running" || agent.status === "initializing" || agent.attentionReason === "permission" || !!agent.backgroundWork?.count)}
           {action("选择", "ListChecks", () => { close(); select(); })}
           {divider}
           <Action c={c} name="归档" icon="Archive" run={() => { close(); archive(); }} disabled={busy} />

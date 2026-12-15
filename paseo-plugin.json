@@ -1,21 +1,23 @@
 {
   "id": "chatgpt-theme",
   "name": "ChatGPT-style themes and sidebar",
-  "description": "Switch between light and dark themes and filter projects, recent chats and pins by host.",
+  "description": "Light and dark themes, a multi-host sidebar and a persistent task timer. Browse local Codex history and take over sessions on Windows.",
   "requirements": {
-    "paseo": ">=0.19.2"
+    "paseo": ">=0.21.2"
   },
   "translations": {
     "zh-CN": {
       "name": "ChatGPT 风格主题与侧边栏",
-      "description": "ChatGPT 深浅色主题和会话侧边栏。长按会话可置顶、重命名、新建工作区或归档。",
+      "description": "深浅色主题、多主机侧边栏和持续任务计时。支持在 Windows 主机上查看本地 Codex 历史、按需导入并确认接管会话。",
       "media": [
-        "assets/sidebar-zh.png"
+        "assets/sidebar-zh.png",
+        "assets/activity.png"
       ]
     }
   },
   "media": [
-    "assets/sidebar.png"
+    "assets/sidebar.png",
+    "assets/activity.png"
   ],
   "build": [
     [
