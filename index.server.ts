@@ -1,4 +1,6 @@
 /// <reference types="node" />
+import { mediaRpc } from "./shared/media";
+import { mediaChunk } from "./server/media";
 import { defineSubscription } from "@getpaseo/plugin";
 import { z } from "zod";
 import type { PluginServerContext } from "@getpaseo/plugin/server";
@@ -20,6 +22,7 @@ export default function contribute(server: PluginServerContext) {
   let sessions: Sessions | undefined;
   const host = () => local ??= new Local(hostInfo());
   const service = () => sessions ??= new Sessions(host());
+  server.handle(mediaRpc, input => { if(input.hostId!==host().info.serverId) throw Error("主机不匹配"); return mediaChunk(input); });
   server.handle(catalog, (input, context) => {
     if (context.signal.aborted) return;
     const release = service().feed.subscribe(event => context.push(event), input.since);

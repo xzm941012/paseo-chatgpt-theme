@@ -19,3 +19,9 @@ For GPT-6.3 Astra, choose Persistent in the native Thinking row when available. 
 Use Paseo 0.21.2 or later with npm and Node.js 24 on the host. The local integration was tested with Codex CLI 0.177.3 on Windows. Lock checks require Python 3 in a per-user Python 3.12, 3.13 or Miniconda installation. Without a verified lock owner, takeover is unavailable. Changes to Codex's local database format can affect discovery.
 
 The host reads local Codex and Paseo SQLite indexes, agent metadata, session logs and writer locks. It reads the local daemon PID file to contact Paseo on loopback. The Windows helper checks process ownership and lock holders. Layout preferences stay on the device. Chat actions can change Paseo metadata and history. No additional model account or external telemetry service is used. This is an independent community plugin.
+
+## Android media preview
+
+Copy a local file path. In the right sidebar tap **+ → 媒体预览 → 粘贴并打开** or enter the path manually. Tap the download icon to save. The clipboard is read only on request. Playback requires a supported Android WebView codec. The plugin uses Expo modules bundled in Paseo and may need updates when they change.
+
+Connected clients can read files with supported image or video extensions by absolute path, including outside the workspace. The host checks extensions, not file contents. Data travels over the Paseo connection. Android temporarily caches the file. Preview loads the whole file up to 64 MiB. Larger files up to 1 GiB are download-only.

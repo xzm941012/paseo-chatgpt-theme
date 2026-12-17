@@ -2,7 +2,9 @@
 
 [Features and permissions](OVERVIEW.md) · [中文说明](OVERVIEW.zh-CN.md)
 
-## Version 0.6.1
+## Version 0.6.3
+
+On Android, open **Explorer → + → 媒体预览** to preview and save images and videos. Connected clients can request local media files outside the project by absolute path. See [media access](OVERVIEW.md#android-media-preview).
 
 The sidebar now includes local Codex projects and chats, read-only previews, on-demand import and confirmed session handoff. Persistent tasks show an animated timer that resumes locally while Paseo catches up on messages.
 

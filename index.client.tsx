@@ -1,3 +1,5 @@
+import { Platform } from "react-native";
+import { MediaPanel } from "./client/media";
 import { registerPersistent } from "./client/persistent";
 import { registerFooter } from "./client/footer";
 import { registerDirectory } from "./client/catalog";
@@ -8,6 +10,10 @@ import { ThemeSettings } from "./client/settings";
 
 export default function contribute(client: PluginClientContext) {
   const cleanups = themes.map((theme) => client.addTheme(theme));
+  if (Platform.OS === "android") cleanups.push(client.addWorkspacePanel({
+    id: "media-preview", title: "媒体预览", icon: "ImagePlay", locations: ["explorer"],
+    context: "workspace", Component: MediaPanel,
+  }));
   cleanups.push(registerDirectory(client));
   cleanups.push(registerFooter(client));
   cleanups.push(registerPersistent(client));
